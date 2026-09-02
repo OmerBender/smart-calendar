@@ -1,0 +1,14 @@
+---
+description: Hebrew date interpretation for this calendar app
+globs: backend/date_parser.py,backend/llm.py,QA/test_date_parser.py
+alwaysApply: false
+---
+
+# תאריכים בעברית
+
+קרא את הסקיל `hebrew-date-interpretation`.
+
+- אל תמציא תאריך.
+- ביום חמישי = תאריך מדויק. בימי חמישי = יום חוזר.
+- חודש בלי שנה = השנה הרלוונטית, לא כל השנים.
+- שני המסלולים (LLM ו-`date_parser`) חייבים להסכים.

@@ -1,0 +1,25 @@
+# סודות - אסור בשום אופן ב-git
+.env
+*.env
+!.env.example
+!backend/.env.example
+
+# מסד הנתונים החי
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+backend/calendar.db
+backend/events.json
+# פייתון
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# מערכת
+.DS_Store

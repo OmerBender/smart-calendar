@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "calendar": {
+      "command": "/bin/bash",
+      "args": ["${workspaceFolder}/backend/run_mcp.sh"]
+    }
+  }
+}

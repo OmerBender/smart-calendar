@@ -1,0 +1,14 @@
+---
+description: Natural-language calendar search vs create, and partial title match
+globs: backend/app.py,backend/llm.py,backend/date_parser.py,backend/calendar_tools.py,QA/test_api.py,QA/test_date_parser.py,QA/test_llm.py
+alwaysApply: false
+---
+
+# חיפוש בצ'אט
+
+קרא את הסקיל `chat-search-behavior`.
+
+- חיפוש לא הופך ליצירה.
+- «מתי חתונה» / «יש לי חתונה?» = `title_contains` חלקי, בלי מסנן תאריך.
+- אל תעביר את המשפט המלא כ-`title_contains`.
+- שני המסלולים (LLM וגיבוי דטרמיניסטי) חייבים להסכים.

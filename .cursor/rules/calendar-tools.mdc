@@ -1,0 +1,14 @@
+---
+description: Closed calendar tool contract and strict schemas
+globs: backend/calendar_tools.py,backend/mcp_server.py,QA/test_calendar_tools.py,QA/test_llm.py
+alwaysApply: false
+---
+
+# חוזה הכלים
+
+קרא את הסקיל `calendar-tool-contract`.
+
+- כלים רק דרך `calendar_tools.execute`.
+- SQL רק ב-`repository.py`.
+- סכימות strict. עדכון/מחיקה לפי `event_id` בודד.
+- MCP עוטף, לא משכפל לוגיקה.

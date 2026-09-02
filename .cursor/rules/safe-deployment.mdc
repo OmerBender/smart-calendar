@@ -1,0 +1,13 @@
+---
+description: Do not deploy unsafely or overwrite live data/secrets
+globs: devops/**,**/deploy.sh
+alwaysApply: false
+---
+
+# פריסה
+
+קרא את הסקיל `safe-deployment`.
+
+- אל תפרוס בלי אישור מפורש.
+- אל תדרוס `calendar.db` או `.env`.
+- אל תחשף מפתחות. אל תתחבר לגוגל.
