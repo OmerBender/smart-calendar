@@ -1,16 +1,42 @@
-# React + Vite
+# Smart Calendar Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The React application provides a Hebrew calendar and conversational assistant in a single interface.
 
-Currently, two official plugins are available:
+## User experience
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Browse a monthly calendar and select a day.
+- View events that overlap a selected date.
+- Create and edit events using structured forms.
+- Submit Hebrew requests through a chat panel.
+- Refresh displayed events after successful chat-driven mutations.
 
-## React Compiler
+## Component organization
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| File | Role |
+| --- | --- |
+| `src/App.jsx` | Calendar state, data loading and interaction coordination |
+| `src/components/Calendar.jsx` | Calendar rendering and date selection |
+| `src/components/EventModal.jsx` | Event form and editing workflow |
+| `src/components/ChatBox.jsx` | Conversation interface and recent context |
+| `src/api.js` | HTTP client boundary |
+| `src/hebrewCalendar.js` | Hebrew labels and local date formatting |
 
-## Expanding the Oxlint configuration
+The UI keeps the displayed calendar synchronized with backend state. Recent conversational context is passed to the backend for follow-up requests, while persistent event data remains server-managed.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Development
+
+Start the backend as described in the [project README](../README.md). Then:
+
+```bash
+npm ci
+npm run dev
+```
+
+Vite proxies API requests to the local Flask development server.
+
+```bash
+npm run lint
+npm run build
+```
+
+These are provided scripts, not claims that the latest lint or build run passed. The frontend uses JavaScript and React; a TypeScript migration is a possible future improvement.
